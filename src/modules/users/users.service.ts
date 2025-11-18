@@ -3,13 +3,14 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { InjectRepository } from '@nestjs/typeorm';
-import { Repository } from 'typeorm';
-import * as bcrypt from 'bcrypt';
 import { ConfigService } from '@nestjs/config';
-import { User } from 'src/entities/users/user.entity';
-import { UpdateUserDto } from 'src/dto/request/users/user.update.dto';
+import { InjectRepository } from '@nestjs/typeorm';
+import * as bcrypt from 'bcrypt';
+import { instanceToPlain } from 'class-transformer';
 import { RegisterDto } from 'src/dto/request/auth/auth.register.dto';
+import { UpdateUserDto } from 'src/dto/request/users/user.update.dto';
+import { User } from 'src/entities/user.entity';
+import { Repository } from 'typeorm';
 
 @Injectable()
 export class UsersService {
@@ -45,7 +46,8 @@ export class UsersService {
   }
 
   async findById(id: string): Promise<User | null> {
-    return this.usersRepository.findOne({ where: { id } });
+    const user = await this.usersRepository.findOne({ where: { id } });
+    return instanceToPlain(user) as User;
   }
 
   async updateUser(id: string, dto: UpdateUserDto): Promise<User> {

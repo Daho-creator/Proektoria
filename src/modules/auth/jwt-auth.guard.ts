@@ -1,12 +1,12 @@
 import {
-  Injectable,
   CanActivate,
   ExecutionContext,
+  Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
 import type { Request } from 'express';
-import { ConfigService } from '@nestjs/config';
 
 interface JwtPayload {
   sub: string;
@@ -34,7 +34,8 @@ export class JwtAuthGuard implements CanActivate {
       if (!secret) throw new Error('JWT_SECRET not set');
 
       const payload = this.jwtService.verify<JwtPayload>(token, { secret });
-      request.user = payload;
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+      (request as any).user = payload;
       return true;
     } catch {
       throw new UnauthorizedException('Invalid token');
