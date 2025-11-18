@@ -1,12 +1,12 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
-import { UsersService } from '../users/users.service';
 import { ConfigService } from '@nestjs/config';
-import { User } from 'src/entities/users/user.entity';
-import { AuthResponseDto } from 'src/dto/response/auth/auth-response.dto';
+import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcrypt';
-import { RegisterDto } from 'src/dto/request/auth/auth.register.dto';
 import { LoginDto } from 'src/dto/request/auth/auth.login.dto';
+import { RegisterDto } from 'src/dto/request/auth/auth.register.dto';
+import { AuthResponseDto } from 'src/dto/response/auth/auth-response.dto';
+import { User } from 'src/entities/user.entity';
+import { UsersService } from '../users/users.service';
 
 @Injectable()
 export class AuthService {
