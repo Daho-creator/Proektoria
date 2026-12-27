@@ -91,3 +91,4 @@ export class AddProjectFavoriteAndProjectResponseTables1765909242000
     await queryRunner.query(`DROP TABLE "project_favorite"`);
   }
 }
+
